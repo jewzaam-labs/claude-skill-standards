@@ -16,7 +16,7 @@ The skill is **read-only** — it never modifies source code, installs dependenc
 
 ## Scope
 
-Only runs on user-owned repos. Ownership is determined by the origin remote owner: GitHub `jewzaam` or GitLab `nmalik`. In any other repo the skill prints `NOT_APPLICABLE: ...` and exits without writing review files. This scope is intentional — the standards library encodes personal preferences that are not meaningful to impose on third-party code. For general codebase review use [claude-skill-review](https://github.com/jewzaam/claude-skill-review).
+Only runs on user-owned repos. Ownership is determined by the git remotes: at least one must point at GitHub `jewzaam` or GitLab `nmalik` (host and owner both checked). In any other repo the skill prints `NOT_APPLICABLE: ...` and exits without writing review files. This scope is intentional — the standards library encodes personal preferences that are not meaningful to impose on third-party code. For general codebase review use [claude-skill-review](https://github.com/jewzaam/claude-skill-review).
 
 ## Dependencies
 

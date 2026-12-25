@@ -1,7 +1,9 @@
 ---
 name: standards
 description: Audit a repository for conformance with the user's personal coding standards at ~/source/standards/. Spawns one agent per standards subdomain, reports applicability and gaps as a Review-<project>-standards.md file compatible with /apply-review. Use when the user asks to check, audit, or validate a codebase against their standards library.
-allowed-tools: Bash(git remote -v),Bash(bash ~/.claude/skills/standards/scripts/applicability.sh)
+allowed-tools:
+  - Bash(git remote -v)
+  - Bash(bash ${CLAUDE_SKILL_DIR}/scripts/applicability.sh)
 ---
 
 # Standards Skill
@@ -29,9 +31,9 @@ Audit a repository against the user's personal standards library at `~/source/st
 
 ### Applicability & Subdomain List (auto-executed)
 
-Runs `scripts/applicability.sh`. Validates origin owner (`jewzaam` / `nmalik`) and `~/source/standards/CLAUDE.md` presence. On success emits one `SUBDOMAIN: <name>` line followed by `FILE: <absolute path>` lines for each standards file. On failure emits `NOT_APPLICABLE: <reason>`.
+Runs `scripts/applicability.sh`. Validates that some remote points at an owned host and owner (`github.com/jewzaam` / `gitlab.com/nmalik`) and `~/source/standards/CLAUDE.md` presence. On success emits one `SUBDOMAIN: <name>` line followed by `FILE: <absolute path>` lines for each standards file. On failure emits `NOT_APPLICABLE: <reason>`.
 
-!`bash ~/.claude/skills/standards/scripts/applicability.sh`
+!`bash ${CLAUDE_SKILL_DIR}/scripts/applicability.sh`
 
 ## Process
 
