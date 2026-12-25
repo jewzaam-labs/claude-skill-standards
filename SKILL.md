@@ -17,7 +17,7 @@ Audit a repository against the user's personal standards library at `~/source/st
 - **Read-only analysis.** Never modify source code, tests, or config.
 - **No program execution.** Never run the target project, install dependencies, or invoke language runtimes (`python`, `node`, `go run`, etc.).
 - **No package management.** Never run `pip`, `npm`, `cargo`, etc.
-- **User-owned repos only.** If the pre-fetch emits `NOT_APPLICABLE`, print the reason and stop — do not write any review files.
+- **User-owned repos only.** If the pre-fetch emits `NOT_APPLICABLE`, print the reason and stop — do not write any review files. The gate trusts repo-local git config; it is a scope guard, not a security boundary.
 - **Output is two files** at the project root, always with the `-standards` slug:
   - `Review-<project-name>-standards.md` — actionable findings (Critical, Important, Suggestions all in this file)
   - `Review-<project-name>-standards-supplementary.md` — per-subdomain detail, strengths, full list of non-applicable standards with reasoning

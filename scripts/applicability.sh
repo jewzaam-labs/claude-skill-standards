@@ -32,7 +32,7 @@ for name in $(git remote 2>/dev/null); do
   # normalize scp-like and URL forms to host/owner/repo, dropping scheme and userinfo
   case "$url" in
     *://*) rest=${url#*://}; auth=${rest%%/*}; path=${rest#*/}; norm="${auth##*@}/$path" ;;
-    *@*:*) rest=${url#*@}; norm="${rest%%:*}/${rest#*:}" ;;
+    *@*:*) case "${url%%:*}" in */*) continue ;; esac; rest=${url#*@}; norm="${rest%%:*}/${rest#*:}" ;;
     *) continue ;;
   esac
   case "$norm" in
