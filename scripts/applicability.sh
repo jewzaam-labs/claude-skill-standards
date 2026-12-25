@@ -5,7 +5,7 @@
 # and, if so, emits the list of standards subdomains to audit against.
 #
 # Applicability rules:
-#   - origin remote must be owned by the user (GitHub: jewzaam, GitLab: nmalik)
+#   - some remote must point at the user's host and owner (github.com/jewzaam, gitlab.com/nmalik)
 #   - ~/source/standards/ must exist with a parseable CLAUDE.md
 #
 # Output format (applicable case):
@@ -26,15 +26,20 @@
 
 set -euo pipefail
 
-url=$(git remote get-url origin 2>/dev/null) || { echo "NOT_APPLICABLE: no origin remote"; exit 0; }
-url=${url%%/}
-owner=${url%/*}
-owner=${owner##*[/:]}
-
-case "$owner" in
-  jewzaam|nmalik) ;;
-  *) echo "NOT_APPLICABLE: origin owner '$owner' is not a user-owned repo"; exit 0 ;;
-esac
+owned=""
+for name in $(git remote 2>/dev/null); do
+  url=$(git remote get-url "$name" 2>/dev/null) || continue
+  # normalize scp-like and URL forms to host/owner/repo, dropping scheme and userinfo
+  case "$url" in
+    *://*) rest=${url#*://}; auth=${rest%%/*}; path=${rest#*/}; norm="${auth##*@}/$path" ;;
+    *@*:*) case "${url%%:*}" in */*) continue ;; esac; rest=${url#*@}; norm="${rest%%:*}/${rest#*:}" ;;
+    *) continue ;;
+  esac
+  case "$norm" in
+    github.com/jewzaam/*|gitlab.com/nmalik/*) owned=1 ;;
+  esac
+done
+[ -n "$owned" ] || { echo "NOT_APPLICABLE: no remote points at github.com/jewzaam or gitlab.com/nmalik"; exit 0; }
 
 standards_dir="$HOME/source/standards"
 index="$standards_dir/CLAUDE.md"
